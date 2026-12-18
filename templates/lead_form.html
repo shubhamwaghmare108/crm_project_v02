@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="mx-auto max-w-2xl rounded-3xl bg-white p-8 shadow-sm">
+  <div class="mb-6">
+    <p class="text-sm uppercase tracking-[0.3em] text-slate-500">{{ mode }} Lead</p>
+    <h1 class="text-3xl font-semibold text-slate-900">{{ mode }} lead details</h1>
+  </div>
+  <form method="POST" class="grid gap-5">
+    <div class="grid gap-5 sm:grid-cols-2">
+      <label class="space-y-2">
+        <span class="text-sm font-medium text-slate-700">Name</span>
+        <input type="text" name="name" placeholder="Name" value="{{ lead.name if lead else '' }}" required class="w-full rounded-2xl border border-slate-300 bg-slate-50 px-4 py-3 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-200" />
+      </label>
+      <label class="space-y-2">
+        <span class="text-sm font-medium text-slate-700">Email</span>
+        <input type="email" name="email" placeholder="Email" value="{{ lead.email if lead else '' }}" class="w-full rounded-2xl border border-slate-300 bg-slate-50 px-4 py-3 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-200" />
+      </label>
+    </div>
+    <div class="grid gap-5 sm:grid-cols-2">
+      <label class="space-y-2">
+        <span class="text-sm font-medium text-slate-700">Phone</span>
+        <input type="text" name="phone" placeholder="Phone" value="{{ lead.phone if lead else '' }}" required class="w-full rounded-2xl border border-slate-300 bg-slate-50 px-4 py-3 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-200" />
+      </label>
+      <label class="space-y-2">
+        <span class="text-sm font-medium text-slate-700">Source</span>
+        <input type="text" name="source" placeholder="Source" value="{{ lead.source if lead else '' }}" class="w-full rounded-2xl border border-slate-300 bg-slate-50 px-4 py-3 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-200" />
+      </label>
+    </div>
+    <label class="space-y-2">
+      <span class="text-sm font-medium text-slate-700">Status</span>
+      <select name="status" class="w-full rounded-2xl border border-slate-300 bg-slate-50 px-4 py-3 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-200">
+        {% set current = lead.status if lead else 'New' %}
+        <option value="New" {% if current == 'New' %}selected{% endif %}>New</option>
+        <option value="Interested" {% if current == 'Interested' %}selected{% endif %}>Interested</option>
+        <option value="Follow Up" {% if current == 'Follow Up' %}selected{% endif %}>Follow Up</option>
+        <option value="Won" {% if current == 'Won' %}selected{% endif %}>Won</option>
+        <option value="Lost" {% if current == 'Lost' %}selected{% endif %}>Lost</option>
+      </select>
+    </label>
+    <label class="space-y-2">
+      <span class="text-sm font-medium text-slate-700">Notes</span>
+      <textarea name="notes" placeholder="Notes" rows="5" class="w-full rounded-3xl border border-slate-300 bg-slate-50 px-4 py-3 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-200">{{ lead.notes if lead else '' }}</textarea>
+    </label>
+    <button type="submit" class="w-full rounded-2xl bg-blue-600 px-5 py-3 text-sm font-semibold text-white shadow-sm hover:bg-blue-700">{{ mode }} Lead</button>
+  </form>
+</div>
+{% endblock %}

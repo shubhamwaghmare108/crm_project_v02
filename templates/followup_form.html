@@ -1,0 +1,34 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="mx-auto max-w-2xl rounded-3xl bg-white p-8 shadow-sm">
+  <div class="mb-6">
+    <p class="text-sm uppercase tracking-[0.3em] text-slate-500">Add Follow-up</p>
+    <h1 class="text-3xl font-semibold text-slate-900">Follow up with {{ lead.name }}</h1>
+    <p class="mt-2 text-sm text-slate-500">Phone: {{ lead.phone }}</p>
+  </div>
+  <form method="POST" class="grid gap-5">
+    <label class="space-y-2">
+      <span class="text-sm font-medium text-slate-700">Note</span>
+      <textarea name="note" placeholder="Call notes" required rows="4" class="w-full rounded-3xl border border-slate-300 bg-slate-50 px-4 py-3 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-200"></textarea>
+    </label>
+    <div class="grid gap-5 sm:grid-cols-2">
+      <label class="space-y-2">
+        <span class="text-sm font-medium text-slate-700">Date</span>
+        <input type="date" name="followup_date" required class="w-full rounded-2xl border border-slate-300 bg-slate-50 px-4 py-3 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-200" />
+      </label>
+      <label class="space-y-2">
+        <span class="text-sm font-medium text-slate-700">Time</span>
+        <input type="time" name="followup_time" required class="w-full rounded-2xl border border-slate-300 bg-slate-50 px-4 py-3 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-200" />
+      </label>
+    </div>
+    <label class="space-y-2">
+      <span class="text-sm font-medium text-slate-700">Status</span>
+      <select name="status" class="w-full rounded-2xl border border-slate-300 bg-slate-50 px-4 py-3 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-200">
+        <option>Pending</option>
+        <option>Done</option>
+      </select>
+    </label>
+    <button type="submit" class="w-full rounded-2xl bg-blue-600 px-5 py-3 text-sm font-semibold text-white shadow-sm hover:bg-blue-700">Save Follow-up</button>
+  </form>
+</div>
+{% endblock %}

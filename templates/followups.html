@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="rounded-3xl bg-white p-6 shadow-sm">
+  <div class="mb-6 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+    <div>
+      <p class="text-sm uppercase tracking-[0.3em] text-slate-500">Follow-ups</p>
+      <h1 class="text-3xl font-semibold text-slate-900">Upcoming actions</h1>
+    </div>
+  </div>
+  <div class="overflow-x-auto rounded-3xl border border-slate-200 bg-slate-50 p-4">
+    <table class="min-w-full divide-y divide-slate-200 text-left text-sm">
+      <thead class="bg-slate-900 text-white">
+        <tr>
+          <th class="px-4 py-3">Lead</th>
+          <th class="px-4 py-3">Phone</th>
+          <th class="px-4 py-3">Date</th>
+          <th class="px-4 py-3">Time</th>
+          <th class="px-4 py-3">Note</th>
+          <th class="px-4 py-3">Status</th>
+          <th class="px-4 py-3">Action</th>
+        </tr>
+      </thead>
+      <tbody class="divide-y divide-slate-200 bg-white">
+        {% for row in rows %}
+        <tr>
+          <td class="px-4 py-4 font-medium text-slate-800">{{ row.name }}</td>
+          <td class="px-4 py-4">{{ row.phone }}</td>
+          <td class="px-4 py-4">{{ row.followup_date }}</td>
+          <td class="px-4 py-4">{{ row.followup_time }}</td>
+          <td class="px-4 py-4">{{ row.note }}</td>
+          <td class="px-4 py-4">
+            <span class="inline-flex rounded-full px-3 py-1 text-xs font-semibold {% if row.status == 'Done' %}bg-emerald-100 text-emerald-700{% else %}bg-amber-100 text-amber-800{% endif %}">{{ row.status }}</span>
+          </td>
+          <td class="px-4 py-4">
+            {% if row.status == 'Pending' %}
+            <a href="/followup/done/{{ row.id }}" class="rounded-full bg-slate-900 px-3 py-1 text-white hover:bg-slate-700">Mark Done</a>
+            {% else %}
+            <span class="text-slate-500">Done</span>
+            {% endif %}
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

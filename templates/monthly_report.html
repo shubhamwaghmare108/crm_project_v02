@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="rounded-3xl bg-white p-6 shadow-sm">
+  <div class="mb-6">
+    <p class="text-sm uppercase tracking-[0.3em] text-slate-500">Monthly Report</p>
+    <h1 class="text-3xl font-semibold text-slate-900">Leads by month</h1>
+  </div>
+  <div class="overflow-x-auto rounded-3xl border border-slate-200 bg-slate-50 p-4">
+    <table class="min-w-full divide-y divide-slate-200 text-left text-sm">
+      <thead class="bg-slate-900 text-white">
+        <tr>
+          <th class="px-4 py-3">Month</th>
+          <th class="px-4 py-3">Total Leads</th>
+        </tr>
+      </thead>
+      <tbody class="divide-y divide-slate-200 bg-white">
+        {% for row in rows %}
+        <tr>
+          <td class="px-4 py-4 font-medium text-slate-800">{{ row.month }}</td>
+          <td class="px-4 py-4">{{ row.total }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

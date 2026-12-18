@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ultimate CRM</title>
+<script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="min-h-screen bg-slate-50 text-slate-800">
+<header class="bg-slate-900 text-white shadow-sm">
+  <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3 px-4 py-4">
+    <a href="/" class="text-2xl font-semibold tracking-tight">Ultimate CRM</a>
+    <nav class="flex flex-wrap items-center gap-3 text-sm sm:text-base">
+      <a href="/" class="rounded-md px-3 py-2 hover:bg-slate-800 {% if request.path == '/' %}bg-slate-800{% endif %}">Home</a>
+      {% if session.get('user_id') %}
+      <a href="/dashboard" class="rounded-md px-3 py-2 hover:bg-slate-800 {% if request.path == '/dashboard' %}bg-slate-800{% endif %}">Dashboard</a>
+      <a href="/leads" class="rounded-md px-3 py-2 hover:bg-slate-800 {% if request.path.startswith('/lead') or request.path == '/leads' %}bg-slate-800{% endif %}">Leads</a>
+      <a href="/followups" class="rounded-md px-3 py-2 hover:bg-slate-800 {% if request.path.startswith('/followup') or request.path == '/followups' %}bg-slate-800{% endif %}">Followups</a>
+      <a href="/report/monthly" class="rounded-md px-3 py-2 hover:bg-slate-800 {% if request.path.startswith('/report') %}bg-slate-800{% endif %}">Reports</a>
+      <a href="/logout" onclick="return confirm('Logout now?')" class="ml-2 rounded-md bg-rose-500 px-3 py-2 text-white hover:bg-rose-600">Logout</a>
+      {% else %}
+      <a href="/login" class="rounded-md bg-emerald-500 px-3 py-2 text-white hover:bg-emerald-600">Login</a>
+      {% endif %}
+    </nav>
+  </div>
+</header>
+<main class="max-w-7xl mx-auto px-4 py-6">
+  {% with messages = get_flashed_messages(with_categories=true) %}
+  {% for cat,msg in messages %}
+  <div class="mb-4 rounded-xl px-4 py-3 text-sm font-medium shadow-sm
+    {% if cat == 'success' %} bg-emerald-500 text-white
+    {% elif cat == 'danger' %} bg-rose-500 text-white
+    {% elif cat == 'warning' %} bg-amber-400 text-slate-900
+    {% else %} bg-sky-500 text-white
+    {% endif %}">
+    {{ msg }}
+  </div>
+  {% endfor %}
+  {% endwith %}
+  <div class="space-y-6">
+    {% block content %}{% endblock %}
+  </div>
+</main>
+</body>
+</html>

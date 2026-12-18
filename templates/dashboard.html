@@ -1,0 +1,86 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="rounded-3xl bg-white p-6 shadow-sm">
+  <div class="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+    <div>
+      <p class="text-sm uppercase tracking-[0.3em] text-slate-500">Dashboard</p>
+      <h1 class="text-3xl font-semibold text-slate-900">Welcome back, {{ session.username }}</h1>
+    </div>
+    <div class="grid gap-3 sm:grid-cols-4">
+      <div class="rounded-3xl border border-slate-200 bg-slate-50 p-5 shadow-sm">
+        <p class="text-sm text-slate-500">Total Leads</p>
+        <p class="mt-3 text-3xl font-bold text-slate-900">{{ total }}</p>
+      </div>
+      <div class="rounded-3xl border border-slate-200 bg-slate-50 p-5 shadow-sm">
+        <p class="text-sm text-slate-500">Today</p>
+        <p class="mt-3 text-3xl font-bold text-slate-900">{{ today }}</p>
+      </div>
+      <div class="rounded-3xl border border-slate-200 bg-emerald-50 p-5 shadow-sm">
+        <p class="text-sm text-slate-500">Won</p>
+        <p class="mt-3 text-3xl font-bold text-emerald-700">{{ won }}</p>
+      </div>
+      <div class="rounded-3xl border border-slate-200 bg-rose-50 p-5 shadow-sm">
+        <p class="text-sm text-slate-500">Lost</p>
+        <p class="mt-3 text-3xl font-bold text-rose-700">{{ lost }}</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="mt-8 grid gap-6 lg:grid-cols-2">
+    <section class="rounded-3xl border border-slate-200 bg-slate-50 p-5 shadow-sm">
+      <div class="mb-4 flex items-center justify-between">
+        <h2 class="text-xl font-semibold">Status Summary</h2>
+      </div>
+      <div class="overflow-x-auto">
+        <table class="min-w-full divide-y divide-slate-200 text-left text-sm">
+          <thead class="bg-slate-100 text-slate-600">
+            <tr>
+              <th class="px-4 py-3">Status</th>
+              <th class="px-4 py-3">Total</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-200 bg-white">
+            {% for row in status_data %}
+            <tr>
+              <td class="px-4 py-3">{{ row.status }}</td>
+              <td class="px-4 py-3 font-semibold">{{ row.total }}</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </section>
+    <section class="rounded-3xl border border-slate-200 bg-slate-50 p-5 shadow-sm">
+      <div class="mb-4 flex items-center justify-between">
+        <h2 class="text-xl font-semibold">Monthly Leads</h2>
+      </div>
+      <div class="min-h-[320px] rounded-3xl bg-white p-4 shadow-inner">
+        <canvas id="leadChart" class="w-full"></canvas>
+      </div>
+    </section>
+  </div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+const labels = [{% for row in monthly %}'{{ row.month }}',{% endfor %}];
+const data = [{% for row in monthly %}{{ row.total }},{% endfor %}];
+new Chart(document.getElementById('leadChart'), {
+  type: 'bar',
+  data: {
+    labels,
+    datasets: [{
+      label: 'Leads',
+      data,
+      backgroundColor: '#2563eb',
+      borderRadius: 8,
+      maxBarThickness: 40
+    }]
+  },
+  options: {
+    responsive: true,
+    plugins: {legend: {display: false}},
+    scales: {y: {beginAtZero: true}}
+  }
+});
+</script>
+{% endblock %}
